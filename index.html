@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>For Jannat ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at top,#ff8fc7,#7b2d68 45%,#160d2b);
+}
+
+.screen{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+}
+
+.card{
+  width:min(700px,94vw);
+  padding:40px 25px;
+  border-radius:30px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(15px);
+  box-shadow:0 20px 70px rgba(0,0,0,.35);
+}
+
+#main{
+  display:none;
+}
+
+.gift{
+  font-size:100px;
+  animation:bounce 1.2s infinite;
+}
+
+@keyframes bounce{
+  50%{transform:translateY(-18px) rotate(5deg)}
+}
+
+button{
+  margin-top:25px;
+  padding:15px 30px;
+  border:0;
+  border-radius:50px;
+  background:#ffe27a;
+  color:#4b1745;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+h1{
+  font-size:clamp(45px,10vw,85px);
+  margin:15px 0;
+}
+
+.name{
+  color:#ffe27a;
+  text-shadow:0 0 30px #ffe27a;
+}
+
+.message{
+  font-size:19px;
+  line-height:1.8;
+  margin:25px auto;
+}
+
+.cake{
+  font-size:110px;
+  margin:20px;
+  animation:cake 2s infinite;
+}
+
+@keyframes cake{
+  50%{transform:scale(1.08)}
+}
+
+.wish{
+  margin-top:25px;
+  padding:25px;
+  border-radius:25px;
+  background:rgba(255,255,255,.1);
+  font-size:18px;
+  line-height:1.8;
+}
+
+.heart{
+  position:fixed;
+  bottom:-40px;
+  font-size:25px;
+  animation:float 6s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes float{
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.confetti{
+  position:fixed;
+  top:-30px;
+  font-size:25px;
+  animation:fall 4s linear forwards;
+  z-index:10;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+  }
+}
+
+#final{
+  margin-top:30px;
+  font-size:24px;
+  color:#ffe27a;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<section class="screen" id="opening">
+
+  <div class="card">
+
+    <div class="gift">🎁</div>
+
+    <h2>Someone has a surprise for you...</h2>
+
+    <p style="margin-top:15px">
+      This little surprise is specially made for you ❤️
+    </p>
+
+    <button onclick="openGift()">
+      💝 Open Your Surprise
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- MAIN BIRTHDAY -->
+<section class="screen" id="main">
+
+  <div class="card">
+
+    <div class="cake">🎂</div>
+
+    <p style="font-size:18px">
+      Today is a very special day...
+    </p>
+
+    <h1>
+      Happy Birthday
+      <br>
+      <span class="name">Jannat</span>
+      🎉
+    </h1>
+
+    <div class="message">
+
+      Jannat ❤️
+
+      <br><br>
+
+      May your birthday be filled with
+      happiness, love, laughter and
+      beautiful memories.
+
+      <br><br>
+
+      May every dream you have
+      slowly become reality. ✨
+
+      <br><br>
+
+      Always keep smiling,
+      because your smile makes
+      the world a little more beautiful. 🌸
+
+    </div>
+
+
+    <div class="wish">
+
+      🌟 <strong>My Birthday Wish For You</strong> 🌟
+
+      <br><br>
+
+      May this new chapter of your life
+      bring you endless happiness,
+      success, peace and lots of love.
+
+      ❤️ 🎂 🎉
+
+    </div>
+
+
+    <button onclick="celebrate()">
+      🎉 One More Surprise
+    </button>
+
+
+    <div id="final">
+      Happy Birthday Jannat! ❤️🎂✨
+      <br>
+      Stay happy & keep smiling forever! 🌸
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+
+function openGift(){
+
+  document.getElementById("opening").style.display="none";
+
+  document.getElementById("main").style.display="flex";
+
+  celebrate();
+
+}
+
+
+/* CONFETTI */
+
+function createConfetti(){
+
+  const c=document.createElement("div");
+
+  c.className="confetti";
+
+  const items=[
+    "🎉","🎊","✨","⭐",
+    "💖","💕","🌸","🎈"
+  ];
+
+  c.innerHTML=
+    items[Math.floor(Math.random()*items.length)];
+
+  c.style.left=
+    Math.random()*100+"vw";
+
+  c.style.animationDuration=
+    (3+Math.random()*3)+"s";
+
+  document.body.appendChild(c);
+
+  setTimeout(()=>{
+    c.remove();
+  },6500);
+
+}
+
+
+/* HEARTS */
+
+function createHeart(){
+
+  const h=document.createElement("div");
+
+  h.className="heart";
+
+  const hearts=[
+    "❤️","💖","💕",
+    "💗","💓","💝"
+  ];
+
+  h.innerHTML=
+    hearts[Math.floor(Math.random()*hearts.length)];
+
+  h.style.left=
+    Math.random()*100+"vw";
+
+  h.style.animationDuration=
+    (4+Math.random()*3)+"s";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>{
+    h.remove();
+  },7000);
+
+}
+
+
+/* CELEBRATION */
+
+function celebrate(){
+
+  for(let i=0;i<80;i++){
+
+    setTimeout(
+      createConfetti,
+      i*25
+    );
+
+  }
+
+  for(let i=0;i<15;i++){
+
+    setTimeout(
+      createHeart,
+      i*200
+    );
+
+  }
+
+  document.getElementById("final").style.display="block";
+
+}
+
+
+/* BACKGROUND HEARTS */
+
+setInterval(
+  createHeart,
+  900
+);
+
+</script>
+
+</body>
+  </html>
